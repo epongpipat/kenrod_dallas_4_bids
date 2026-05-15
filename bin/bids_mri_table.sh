@@ -20,7 +20,7 @@ set -e
 # paths
 # ------------------------------------------------------------------------------
 root_dir=`get_root_dir kenrod`
-code_dir=$(which bids_mri_table.sh)
+code_dir=$(dirname $(which bids_mri_table.sh))
 
 declare -A in_paths
 in_paths[dir]="${root_dir}/study-${study}/sourcedata/nii_software-dcm2niix_v-1.0.20210317/KENROD_DALLAS_????????_${sub}_${wave}_3T"

@@ -22,7 +22,7 @@ set -e
 # ------------------------------------------------------------------------------
 root_dir=`get_root_dir kenrod`
 # code_dir=`dirname $(realpath ${0})`
-code_dir=$(which bids_mri_rename.sh)
+code_dir=$(dirname $(which bids_mri_rename.sh))
 
 declare -A in_paths
 in_paths[nii_dir]="${root_dir}/study-${study}/sourcedata/nii_software-dcm2niix_v-1.0.20210317"
