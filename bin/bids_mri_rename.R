@@ -45,7 +45,7 @@ for (i in 1:nrow(df)) {
     if (!dir.exists(out_dir_temp)) {
       dir.create(out_dir_temp, recursive = TRUE)
     }
-    cmd <- glue("rsync -u {in_temp} {out_temp}")
+    cmd <- glue("cp {in_temp} {out_temp}")
     cat(i, cmd, "\n")
     system(cmd)
   }

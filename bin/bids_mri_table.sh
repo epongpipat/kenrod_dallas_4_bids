@@ -5,7 +5,8 @@
 # ------------------------------------------------------------------------------
 module load bashHelperKennedyRodrigue
 source bashHelperKennedyRodrigueFunctions.sh
-module load R/3.6.0
+# module load R/3.6.0
+module load containers/r
 
 # ------------------------------------------------------------------------------
 # args
@@ -36,7 +37,7 @@ check_in_paths ${in_paths[@]}
 # ------------------------------------------------------------------------------
 # main
 # ------------------------------------------------------------------------------
-cmd="Rscript ${code_dir}/bids_mri_table.R \
+cmd="r-exec Rscript --vanilla ${code_dir}/bids_mri_table.R \
 -i ${in_paths[dir]} \
 -o ${out_paths[table]} \
 --sub ${sub} \

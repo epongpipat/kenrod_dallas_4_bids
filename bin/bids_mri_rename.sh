@@ -5,8 +5,8 @@
 # ------------------------------------------------------------------------------
 module load bashHelperKennedyRodrigue
 source bashHelperKennedyRodrigueFunctions.sh
-module load R/3.6.0
-# module load containers/r
+# module load R/3.6.0
+module load containers/r
 
 # ------------------------------------------------------------------------------
 # args
@@ -30,7 +30,7 @@ in_paths[table]="$(get_bids_dir ${study})/derivatives/bids_mri_tables_software-d
 
 declare -A out_paths
 out_paths[bids_dir]="$(get_bids_dir ${study})"
-out_paths[bids_spec]="$(get_bids_dir ${study})/sub-${sub}/ses-0${ses}"
+out_paths[bids_spec]="$(get_bids_dir ${study})/sub-${sub}/ses-${ses}"
 
 # ------------------------------------------------------------------------------
 # check paths
@@ -40,7 +40,7 @@ check_in_paths ${in_paths[@]}
 # ------------------------------------------------------------------------------
 # main
 # ------------------------------------------------------------------------------
-cmd="Rscript ${code_dir}/bids_mri_rename.R \
+cmd="r-exec Rscript --vanilla ${code_dir}/bids_mri_rename.R \
 --in_table ${in_paths[table]} \
 --in_nii ${in_paths[nii_dir]} \
 -o ${out_paths[bids_dir]}"
