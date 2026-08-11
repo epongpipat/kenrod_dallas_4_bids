@@ -70,7 +70,7 @@ get_datatype <- function(acq) {
     acq == "tgse-pcasl-ve11c-multidelay" ~ "perf",
     str_detect(acq, 'b1map') ~ "fmap",
     str_detect(acq, "fmap") ~ "fmap",
-    TRUE ~ NA
+    TRUE ~ NA_character_
   )
 }
 
@@ -88,7 +88,7 @@ get_suffix <- function(acq) {
     acq == "tgse-pcasl-ve11c-multidelay" ~ "asl",
     str_detect(acq, 'b1map') ~ "TB1TFL",
     str_detect(acq, "fmap") ~ "epi",
-    TRUE ~ NA
+    TRUE ~ NA_character_
   )
 }
 
@@ -96,7 +96,7 @@ get_echo <- function(in_path) {
   echo <- read_json(str_replace(in_path, '.nii.gz', '.json'))$EchoNumber %>%
     str_pad(., 2, 'left', 0)
   if (is_empty(echo)) {
-    echo <- NA
+    echo <- NA_character_
   }
   return(echo)
 }
@@ -125,7 +125,7 @@ get_dir <- function(in_path) {
   } else if (str_detect(acq, 'fmap') & dir == 'j-') {
     dir <- 'AP'
   } else {
-    dir <- NA
+    dir <- NA_character_
   }
   return(dir)
 }
@@ -147,7 +147,7 @@ get_task <- function(acq) {
   } else if (str_detect(acq, 'task-nback')) {
     task <- 'nback'
   } else {
-    task <- NA
+    task <- NA_character_
   }
 }
 
