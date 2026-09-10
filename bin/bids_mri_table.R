@@ -142,7 +142,7 @@ rename_acq <- function(acq) {
 }
 
 get_task <- function(acq) {
-  if (str_detect(acq, 'task-dj')) {
+  if (str_detect(acq, 'task-dj') || str_detect(acq, 'fmri-dj')) {
     task <- 'dj'
   } else if (str_detect(acq, 'task-nback')) {
     task <- 'nback'
